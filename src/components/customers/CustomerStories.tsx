@@ -21,6 +21,21 @@ const filters: ("All Stories" | StoryCategory)[] = [
 
 const PAGE_SIZE = 6;
 
+type PageItem = number | "dots";
+
+function getPageItems(currentPage: number, totalPages: number): PageItem[] {
+  if (totalPages <= 3) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  }
+  if (currentPage <= 2) {
+    return [1, 2, 3, "dots"];
+  }
+  if (currentPage >= totalPages - 1) {
+    return ["dots", totalPages - 2, totalPages - 1, totalPages];
+  }
+  return ["dots", currentPage - 1, currentPage, currentPage + 1, "dots"];
+}
+
 export function CustomerStories() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All Stories");
   const [page, setPage] = useState(1);
@@ -31,6 +46,7 @@ export function CustomerStories() {
   const currentPage = Math.min(page, totalPages);
   const start = (currentPage - 1) * PAGE_SIZE;
   const shown = filtered.slice(start, start + PAGE_SIZE);
+  const pageItems = getPageItems(currentPage, totalPages);
   const f = featuredStory;
 
   const changeFilter = (next: (typeof filters)[number]) => {
@@ -57,7 +73,6 @@ export function CustomerStories() {
           <img
             src={f.image}
             alt="Featured customer villa"
-            loading="lazy"
             width={1200}
             height={800}
             className="h-full min-h-72 w-full object-cover"
@@ -74,7 +89,7 @@ export function CustomerStories() {
               {f.propertyType} in {f.location}.
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl bg-destructive/5 p-5">
+              <div className="rounded-xl bg-destructive/5 p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-destructive/10 hover:shadow-lg hover:ring-1 hover:ring-destructive/20 active:-translate-y-0.5 active:bg-destructive/10 active:shadow-md">
                 <p className="mb-3 text-xs font-bold uppercase tracking-wider text-destructive">
                   Before Intelitor
                 </p>
@@ -87,9 +102,9 @@ export function CustomerStories() {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl bg-primary/5 p-5">
+              <div className="rounded-xl bg-primary/5 p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-primary/10 hover:shadow-lg hover:ring-1 hover:ring-primary/20 active:-translate-y-0.5 active:bg-primary/10 active:shadow-md">
                 <p className="mb-3 text-xs font-bold uppercase tracking-wider text-primary">
-                  With Intelitor
+                  After Intelitor
                 </p>
                 <ul className="space-y-2 text-sm">
                   {f.after.map((a) => (
@@ -139,7 +154,6 @@ export function CustomerStories() {
                 <img
                   src={s.image}
                   alt={s.name}
-                  loading="lazy"
                   width={1200}
                   height={800}
                   className="aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-105"
@@ -184,23 +198,33 @@ export function CustomerStories() {
               >
                 <ChevronLeft />
               </Button>
-              {Array.from({ length: totalPages }).map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  aria-label={`Go to page ${i + 1}`}
-                  aria-current={currentPage === i + 1 ? "page" : undefined}
-                  onClick={() => goToPage(i + 1)}
-                  className={cn(
-                    "h-9 min-w-9 rounded-md border px-3 text-sm font-semibold transition",
-                    currentPage === i + 1
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "bg-card text-foreground hover:border-primary hover:text-primary",
-                  )}
-                >
-                  {i + 1}
-                </button>
-              ))}
+              {pageItems.map((p, i) =>
+                p === "dots" ? (
+                  <span
+                    key={`dots-${i}`}
+                    aria-hidden="true"
+                    className="px-1 text-sm font-semibold text-muted-foreground"
+                  >
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={p}
+                    type="button"
+                    aria-label={`Go to page ${p}`}
+                    aria-current={currentPage === p ? "page" : undefined}
+                    onClick={() => goToPage(p)}
+                    className={cn(
+                      "h-9 min-w-9 rounded-md border px-3 text-sm font-semibold transition",
+                      currentPage === p
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "bg-card text-foreground hover:border-primary hover:text-primary",
+                    )}
+                  >
+                    {p}
+                  </button>
+                ),
+              )}
               <Button
                 type="button"
                 variant="outline"

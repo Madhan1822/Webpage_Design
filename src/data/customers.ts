@@ -288,6 +288,170 @@ export const stories: Story[] = [
       "Placeholder: an approved quote from the owner.",
     ],
   },
+  {
+    id: "villa-ridge",
+    name: "[Villa Owner Name 5]",
+    location: "[Area], Coimbatore",
+    category: "Villas",
+    image: villa,
+    excerpt:
+      "Sample story: a hillside villa using layered perimeter detection and verified alerts.",
+    body: [
+      "Placeholder: describe the property and its perimeter security concerns.",
+      "Placeholder: explain the sensors, cameras and monitoring plan.",
+      "Placeholder: share the owner's approved outcome.",
+    ],
+  },
+  {
+    id: "villa-meadow",
+    name: "[Villa Owner Name 6]",
+    location: "[Area], Coimbatore",
+    category: "Villas",
+    image: villa,
+    excerpt:
+      "Sample story: a family home monitored while the owners travel, with live app updates.",
+    body: [
+      "Placeholder: describe the family and how often the home is unoccupied.",
+      "Placeholder: explain the alerts, cameras and remote viewing setup.",
+      "Placeholder: summarise the family's experience after go-live.",
+    ],
+  },
+  {
+    id: "villa-palm",
+    name: "[Villa Owner Name 7]",
+    location: "[Area], [City]",
+    category: "Villas",
+    image: villa,
+    excerpt:
+      "Sample story: a palm-lined property combining cameras with proactive device health checks.",
+    body: [
+      "Placeholder: describe the property layout and outdoor coverage needs.",
+      "Placeholder: explain the camera placement and device health monitoring.",
+      "Placeholder: share the owner's approved feedback.",
+    ],
+  },
+  {
+    id: "villa-orchid",
+    name: "[Villa Owner Name 8]",
+    location: "[Area], [City]",
+    category: "Villas",
+    image: villa,
+    excerpt:
+      "Sample story: a gated villa protecting entry points and outdoor areas around the clock.",
+    body: [
+      "Placeholder: describe the gate, entry points and outdoor areas.",
+      "Placeholder: explain the detection and professional response workflow.",
+      "Placeholder: summarise the measurable improvement.",
+    ],
+  },
+  {
+    id: "apartment-skyline",
+    name: "[Apartment Community Name 5]",
+    location: "[Area], [City]",
+    category: "Apartments",
+    image: apartment,
+    excerpt:
+      "Sample story: a high-rise community securing lobbies, lifts and parking with resident alerts.",
+    body: [
+      "Placeholder: describe the tower and its shared-area security concerns.",
+      "Placeholder: explain the lobby, lift and parking coverage plan.",
+      "Placeholder: summarise results with approved figures.",
+    ],
+  },
+  {
+    id: "apartment-riverside",
+    name: "[Apartment Community Name 6]",
+    location: "[Area], [City]",
+    category: "Apartments",
+    image: apartment,
+    excerpt:
+      "Sample story: a riverside community reducing false alarms with human-verified monitoring.",
+    body: [
+      "Placeholder: describe the community and its previous alarm issues.",
+      "Placeholder: detail the verification and monitoring workflow.",
+      "Placeholder: share the committee's approved feedback.",
+    ],
+  },
+  {
+    id: "apartment-central",
+    name: "[Apartment Community Name 7]",
+    location: "[Area], [City]",
+    category: "Apartments",
+    image: apartment,
+    excerpt:
+      "Sample story: a central-city residence protecting shared spaces and after-hours entries.",
+    body: [
+      "Placeholder: describe the residence and its high-traffic shared spaces.",
+      "Placeholder: explain the camera and access coverage plan.",
+      "Placeholder: summarise the community's experience after go-live.",
+    ],
+  },
+  {
+    id: "apartment-lotus",
+    name: "[Apartment Community Name 8]",
+    location: "[Area], [City]",
+    category: "Apartments",
+    image: apartment,
+    excerpt:
+      "Sample story: a family community using cameras and sensors across gates and play areas.",
+    body: [
+      "Placeholder: describe the community and its family-focused priorities.",
+      "Placeholder: explain the gate, sensor and camera coverage.",
+      "Placeholder: share the community's approved feedback.",
+    ],
+  },
+  {
+    id: "office-hub",
+    name: "[Business Name 4]",
+    location: "[Area], [City]",
+    category: "Businesses",
+    image: business,
+    excerpt: "Sample story: a coworking hub monitoring reception and after-hours access.",
+    body: [
+      "Placeholder: describe the workspace and its after-hours risks.",
+      "Placeholder: explain the access control, camera and alarm setup.",
+      "Placeholder: share the measurable change since going live.",
+    ],
+  },
+  {
+    id: "retail-mall",
+    name: "[Store Name 3]",
+    location: "[Area], [City]",
+    category: "Businesses",
+    image: retail,
+    excerpt: "Sample story: a retail outlet protecting stock and entrances overnight.",
+    body: [
+      "Placeholder: describe the store and its overnight risks.",
+      "Placeholder: explain the monitoring and response workflow.",
+      "Placeholder: an approved quote from the owner.",
+    ],
+  },
+  {
+    id: "office-campus",
+    name: "[Business Name 5]",
+    location: "[Area], [City]",
+    category: "Businesses",
+    image: business,
+    excerpt: "Sample story: a campus office with layered access control and verified alerts.",
+    body: [
+      "Placeholder: describe the campus and its multiple access points.",
+      "Placeholder: explain the layered detection and response plan.",
+      "Placeholder: summarise the measurable improvement.",
+    ],
+  },
+  {
+    id: "retail-market",
+    name: "[Store Name 4]",
+    location: "[Area], [City]",
+    category: "Businesses",
+    image: retail,
+    excerpt: "Sample story: a market store using remote viewing and rapid operator response.",
+    body: [
+      "Placeholder: describe the store and its busy trading environment.",
+      "Placeholder: explain the camera and alert workflow.",
+      "Placeholder: share the owner's approved feedback.",
+    ],
+  },
 ];
 
 export const featuredStory = {
