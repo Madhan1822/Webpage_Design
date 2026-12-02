@@ -62,23 +62,23 @@ export function CustomerStories() {
   };
 
   return (
-    <section id="stories" className="bg-primary/10 py-16 md:py-24">
+    <section id="stories" className="bg-gray-100 py-12 md:py-16">
       <div className="intelitor-container">
         <SectionHeading
           title="Real Customers. Real Security Experiences."
           text="Explore how Intelitor supports different properties and security requirements."
         />
 
-        <article className="mb-12 grid overflow-hidden rounded-3xl border bg-card shadow-card lg:grid-cols-[1.1fr_1fr]">
+        <article className="mb-12 grid overflow-hidden rounded-3xl border bg-card shadow-card lg:min-h-[460px] lg:grid-cols-2">
           <img
             src={f.image}
             alt="Featured customer villa"
             width={1200}
             height={800}
-            className="h-full min-h-72 w-full object-cover"
+            className="h-full min-h-72 w-full object-cover lg:min-h-[460px]"
           />
           <div className="p-8 md:p-10">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-1 text-xs font-semibold text-navy-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-success px-3 py-1 text-xs font-semibold text-primary-foreground">
               <Star className="size-3.5 fill-star text-star" aria-hidden="true" /> Featured
             </span>
             <h3 className="mt-4 font-display text-2xl font-semibold leading-tight md:text-3xl">
@@ -156,22 +156,24 @@ export function CustomerStories() {
                   alt={s.name}
                   width={1200}
                   height={800}
-                  className="aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-105"
+                  className="aspect-[2/1] w-full object-cover transition duration-500 group-hover:scale-105"
                 />
                 <span className="absolute left-4 top-4 rounded-full bg-navy/85 px-3 py-1 text-xs font-semibold text-navy-foreground backdrop-blur-sm">
                   {s.category}
                 </span>
               </div>
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-display text-xl font-bold">{s.name}</h3>
-                <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
+              <div className="flex flex-1 flex-col p-4">
+                <h3 className="font-display text-lg font-bold">{s.name}</h3>
+                <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                   <MapPin className="size-3.5" />
                   {s.location}
                 </p>
-                <p className="mt-3 flex-1 text-sm text-muted-foreground">{s.excerpt}</p>
+                <p className="mt-2 line-clamp-2 flex-1 text-sm text-muted-foreground">
+                  {s.excerpt}
+                </p>
                 <Button
                   variant="link"
-                  className="mt-4 h-auto self-start p-0 font-semibold"
+                  className="mt-3 h-auto self-start p-0 font-semibold"
                   onClick={() => setOpen(s)}
                 >
                   Read More <ArrowRight />

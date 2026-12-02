@@ -264,8 +264,20 @@
 
 /* Official site chrome is scoped to Customers; existing section tokens stay unchanged. */
 .intelitor-header {
-  background: var(--site-header);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: transparent;
   color: var(--site-header-foreground);
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.intelitor-header.is-scrolled {
+  background: var(--site-header);
+  box-shadow: 0 10px 30px -20px oklch(0 0 0 / 45%);
 }
 .intelitor-header-inner {
   max-width: 1600px;

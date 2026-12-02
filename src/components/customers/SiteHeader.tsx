@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
@@ -16,9 +16,17 @@ const navigation = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="intelitor-header font-display">
+    <header className={`intelitor-header font-display${scrolled ? " is-scrolled" : ""}`}>
       <div className="intelitor-header-inner">
         <Button variant="ghost" size="icon" className="intelitor-menu-toggle" aria-label={open ? "Close main navigation menu" : "Open main navigation menu"} aria-expanded={open} aria-controls="intelitor-navigation" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}

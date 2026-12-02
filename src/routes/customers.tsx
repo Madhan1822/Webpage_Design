@@ -37,8 +37,8 @@ function CustomersPage() {
         <Hero />
         <RatingSummary />
         <TrustStats />
-        <CustomerReviews />
         <CustomerStories />
+        <CustomerReviews />
         <FeedbackForm />
       </main>
       <SiteFooter />

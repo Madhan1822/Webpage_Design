@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { BadgeCheck, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { googleReviews, googleSummary } from "@/data/customers";
 import { Stars } from "./Stars";
 import { cn } from "@/lib/utils";
 import { initials } from "@/lib/reviews";
-import reviewImage from "@/assets/story-apartment.jpg";
 
 function GoogleLogo({ className }: { className?: string }) {
   return (
@@ -47,9 +46,9 @@ export function RatingSummary() {
     setIndex((current) => (current + dir + googleReviews.length) % googleReviews.length);
 
   return (
-    <section id="reviews" className="bg-background py-16 md:py-24">
+    <section id="reviews" className="bg-background py-12 md:py-16">
       <div className="intelitor-container">
-        <div className="mb-10 text-center md:mb-14">
+        <div className="mb-6 text-center md:mb-8">
           <p className="intelitor-eyebrow mb-3">Verified on Google</p>
           <h2 className="font-display text-3xl font-semibold leading-tight md:text-[2.5rem]">
             Google Reviews
@@ -60,30 +59,15 @@ export function RatingSummary() {
           </p>
         </div>
 
-        <div className="grid items-stretch gap-8 lg:grid-cols-2">
-          <div className="relative overflow-hidden rounded-3xl border shadow-card">
+        <div className="grid items-stretch gap-6 lg:grid-cols-[40%_60%]">
+          <div className="overflow-hidden rounded-3xl border bg-card shadow-card">
             <img
-              src={reviewImage}
-              alt="A gated residential community protected by Intelitor professional security monitoring"
-              width={1200}
-              height={800}
-              loading="lazy"
-              className="h-full min-h-[360px] w-full object-cover"
+              src="/google-review.webp"
+              alt="Sample Google review from a customer"
+              width={424}
+              height={283}
+              className="h-[260px] w-full object-cover lg:h-full"
             />
-            <div
-              className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(6,17,33,0.78)_100%)]"
-              aria-hidden="true"
-            />
-            <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/20 bg-white/10 p-5 text-white backdrop-blur-md md:inset-x-7 md:bottom-7">
-              <div className="flex items-center gap-2.5">
-                <BadgeCheck className="size-5 text-primary-light" aria-hidden="true" />
-                <p className="font-display text-lg font-semibold">A Trusted Security Partner</p>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">
-                Protecting homes, families and businesses across India with 24/7 professional
-                monitoring.
-              </p>
-            </div>
           </div>
 
           <div className="flex flex-col rounded-3xl border bg-card p-6 shadow-card md:p-8">
@@ -186,9 +170,6 @@ export function RatingSummary() {
                   See All Reviews on Google <ExternalLink />
                 </a>
               </Button>
-              <p className="text-xs text-muted-foreground">
-                Sample reviews — connect live Google reviews to display real feedback.
-              </p>
             </div>
           </div>
         </div>

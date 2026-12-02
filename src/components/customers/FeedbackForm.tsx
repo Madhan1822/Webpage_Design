@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, MessageSquare, ShieldCheck, Star, Upload, X } from "lucide-react";
+import { CheckCircle2, MessageSquare, Star, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,12 +8,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 
 const labels = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
-
-const highlights = [
-  "Rate your overall experience with Intelitor",
-  "Tell us what worked and what we can improve",
-  "Help other families and businesses choose with confidence",
-];
 
 export function FeedbackForm() {
   const [rating, setRating] = useState(0);
@@ -47,48 +41,19 @@ export function FeedbackForm() {
   };
 
   return (
-    <section id="feedback" className="bg-primary/5 py-16 md:py-24">
+    <section id="feedback" className="bg-gray-100 py-12 md:py-16">
       <div className="intelitor-container">
         <div className="mb-8 text-center md:mb-10">
           <p className="intelitor-eyebrow mb-3">Customer Feedback</p>
           <h2 className="font-display text-3xl font-semibold leading-tight md:text-[2.5rem]">
             Share Your Experience with Intelitor
           </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+            Your feedback helps us understand your experience and serve you better.
+          </p>
         </div>
 
-        <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <div className="lg:sticky lg:top-8">
-            <p className="max-w-lg text-base leading-relaxed text-muted-foreground">
-              Your feedback helps us understand your experience and serve you better. Whether it is
-              a quick note or a detailed story, we would love to hear from you.
-            </p>
-
-            <ul className="mt-8 space-y-4">
-              {highlights.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <CheckCircle2 className="size-4" aria-hidden="true" />
-                  </span>
-                  <span className="text-sm leading-relaxed text-foreground">{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 flex items-start gap-4 rounded-2xl border bg-card p-5 shadow-card">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <ShieldCheck className="size-6" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="font-display text-base font-semibold text-foreground">
-                  Your Privacy Matters
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  We only publish feedback, names and media that you explicitly approve.
-                </p>
-              </div>
-            </div>
-          </div>
-
+        <div className="mx-auto max-w-3xl">
           <div className="rounded-3xl border bg-card p-6 shadow-card md:p-10">
             {done ? (
               <div className="py-10 text-center">
