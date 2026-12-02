@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, MessageSquare, Star, Upload, X } from "lucide-react";
+import { CheckCircle2, LockKeyhole, MessageSquare, Star, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,25 +8,32 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 
 const labels = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
+type FeedbackError = "name" | "rating" | "comment" | "contact" | "email";
 
 export function FeedbackForm() {
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [comment, setComment] = useState("");
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [file, setFile] = useState<{ url: string; type: string; name: string } | null>(null);
-  const [consent, setConsent] = useState(false);
-  const [errors, setErrors] = useState<Partial<Record<"rating" | "comment" | "consent", string>>>(
-    {},
-  );
+  const [displayConsent, setDisplayConsent] = useState(false);
+  const [contactConsent, setContactConsent] = useState(false);
+  const [errors, setErrors] = useState<Partial<Record<FeedbackError, string>>>({});
   const [done, setDone] = useState(false);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const errs: Partial<Record<"rating" | "comment" | "consent", string>> = {};
+    const errs: Partial<Record<FeedbackError, string>> = {};
+    if (!name.trim()) errs.name = "Please enter your name.";
     if (!rating) errs.rating = "Please select a rating.";
     if (comment.trim().length < 10) errs.comment = "Please write at least 10 characters.";
-    if (!consent) errs.consent = "Please give consent to continue.";
+    if (!email.trim() && !phone.trim()) {
+      errs.contact = "Please provide an email address or phone number.";
+    } else if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      errs.email = "Please enter a valid email address.";
+    }
     setErrors(errs);
     if (!Object.keys(errs).length) setDone(true);
   };
@@ -35,8 +42,12 @@ export function FeedbackForm() {
     setRating(0);
     setComment("");
     setName("");
+    setEmail("");
+    setPhone("");
     setFile(null);
-    setConsent(false);
+    setDisplayConsent(false);
+    setContactConsent(false);
+    setErrors({});
     setDone(false);
   };
 
@@ -56,13 +67,14 @@ export function FeedbackForm() {
         <div className="mx-auto max-w-3xl">
           <div className="rounded-3xl border bg-card p-6 shadow-card md:p-10">
             {done ? (
-              <div className="py-10 text-center">
-                <CheckCircle2 className="mx-auto size-16 text-success" />
+              <div className="py-10 text-center" role="status" aria-live="polite">
+                <CheckCircle2 className="mx-auto size-16 text-success" aria-hidden="true" />
                 <p className="mt-5 font-display text-2xl font-semibold">
-                  Thank you for sharing your experience with Intelitor.
+                  Thank you for sharing your feedback. Your submission has been received and is
+                  pending review.
                 </p>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  Design preview — feedback is not stored yet.
+                <p className="mt-3 text-sm text-muted-foreground">
+                  This prototype does not send or store submissions.
                 </p>
                 <Button variant="outline" className="mt-6" onClick={reset}>
                   Submit another response
@@ -76,19 +88,52 @@ export function FeedbackForm() {
                     Tell Us About Your Experience
                   </p>
                 </div>
+
                 <div>
-                  <Label className="mb-3 block">Your rating *</Label>
-                  <div className="flex items-center gap-1" onMouseLeave={() => setHover(0)}>
+                  <Label htmlFor="name" className="mb-2 block">
+                    Customer name <span aria-hidden="true">*</span>
+                  </Label>
+                  <Input
+                    id="name"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    maxLength={100}
+                    required
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "name-error" : undefined}
+                  />
+                  {errors.name && (
+                    <p id="name-error" className="mt-1 text-sm text-destructive">
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <Label id="rating-label" className="mb-3 block">
+                    Your rating <span aria-hidden="true">*</span>
+                  </Label>
+                  <div
+                    role="group"
+                    aria-labelledby="rating-label"
+                    aria-describedby={errors.rating ? "rating-error" : undefined}
+                    className="flex flex-wrap items-center gap-1"
+                    onMouseLeave={() => setHover(0)}
+                  >
                     {[1, 2, 3, 4, 5].map((i) => (
                       <button
                         type="button"
                         key={i}
-                        aria-label={`${i} star${i > 1 ? "s" : ""}`}
+                        aria-label={`${i} star${i > 1 ? "s" : ""} - ${labels[i]}`}
+                        aria-pressed={rating === i}
                         onClick={() => setRating(i)}
                         onMouseEnter={() => setHover(i)}
-                        className="rounded p-1 transition hover:scale-110"
+                        className="rounded p-1 transition hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <Star
+                          aria-hidden="true"
                           className={cn(
                             "size-9",
                             i <= (hover || rating) ? "fill-star text-star" : "text-border",
@@ -96,17 +141,20 @@ export function FeedbackForm() {
                         />
                       </button>
                     ))}
-                    <span className="ml-3 text-sm font-medium text-muted-foreground">
+                    <span className="ml-3 text-sm font-medium text-muted-foreground" aria-live="polite">
                       {labels[hover || rating]}
                     </span>
                   </div>
                   {errors.rating && (
-                    <p className="mt-1 text-sm text-destructive">{errors.rating}</p>
+                    <p id="rating-error" className="mt-1 text-sm text-destructive">
+                      {errors.rating}
+                    </p>
                   )}
                 </div>
+
                 <div>
                   <Label htmlFor="comment" className="mb-2 block">
-                    Your comments *
+                    Feedback / experience <span aria-hidden="true">*</span>
                   </Label>
                   <Textarea
                     id="comment"
@@ -115,23 +163,74 @@ export function FeedbackForm() {
                     onChange={(e) => setComment(e.target.value)}
                     placeholder="Tell us about your experience..."
                     maxLength={1000}
+                    required
+                    aria-invalid={Boolean(errors.comment)}
+                    aria-describedby={errors.comment ? "comment-error" : undefined}
                   />
                   {errors.comment && (
-                    <p className="mt-1 text-sm text-destructive">{errors.comment}</p>
+                    <p id="comment-error" className="mt-1 text-sm text-destructive">
+                      {errors.comment}
+                    </p>
                   )}
                 </div>
-                <div>
-                  <Label htmlFor="name" className="mb-2 block">
-                    Name (optional)
-                  </Label>
-                  <Input
-                    id="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    maxLength={100}
-                  />
+
+                <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+                  <div className="mb-4 flex items-start gap-3">
+                    <LockKeyhole className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+                    <div>
+                      <h3 className="font-display font-semibold">Private contact details</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        Your email and phone number are private and will not be displayed publicly.
+                        Please provide at least one.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <Label htmlFor="email" className="mb-2 block">
+                        Email address
+                      </Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        aria-invalid={Boolean(errors.email || errors.contact)}
+                        aria-describedby={
+                          errors.email ? "email-error" : errors.contact ? "contact-error" : undefined
+                        }
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="phone" className="mb-2 block">
+                        Phone number
+                      </Label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="Your phone number"
+                        aria-invalid={Boolean(errors.contact)}
+                        aria-describedby={errors.contact ? "contact-error" : undefined}
+                      />
+                    </div>
+                  </div>
+                  {errors.email && (
+                    <p id="email-error" className="mt-2 text-sm text-destructive">
+                      {errors.email}
+                    </p>
+                  )}
+                  {errors.contact && (
+                    <p id="contact-error" className="mt-2 text-sm text-destructive">
+                      {errors.contact}
+                    </p>
+                  )}
                 </div>
+
                 <div>
                   <Label className="mb-2 block">Photo or video (optional)</Label>
                   {file ? (
@@ -159,7 +258,7 @@ export function FeedbackForm() {
                       htmlFor="media"
                       className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed p-8 text-center transition hover:border-primary hover:bg-primary/5"
                     >
-                      <Upload className="size-7 text-primary" />
+                      <Upload className="size-7 text-primary" aria-hidden="true" />
                       <span className="text-sm font-medium">Click to upload a photo or video</span>
                       <span className="text-xs text-muted-foreground">JPG, PNG, MP4</span>
                     </label>
@@ -175,29 +274,55 @@ export function FeedbackForm() {
                     }}
                   />
                 </div>
-                <div>
-                  <div className="flex items-start gap-3">
-                    <Checkbox
-                      id="consent"
-                      checked={consent}
-                      onCheckedChange={(v) => setConsent(v === true)}
-                      className="mt-0.5"
-                    />
-                    <Label
-                      htmlFor="consent"
-                      className="text-sm font-normal leading-relaxed text-muted-foreground"
-                    >
-                      I give Intelitor permission to publish my feedback, name and uploaded media on
-                      its website and other communication channels.
-                    </Label>
+
+                <div className="space-y-4">
+                  <div className="rounded-xl border p-4">
+                    <div className="flex items-start gap-3">
+                      <Checkbox
+                        id="display-consent"
+                        checked={displayConsent}
+                        onCheckedChange={(v) => setDisplayConsent(v === true)}
+                        className="mt-0.5"
+                      />
+                      <Label
+                        htmlFor="display-consent"
+                        className="text-sm font-normal leading-relaxed text-muted-foreground"
+                      >
+                        I give Intelitor permission to display my feedback on its website. My
+                        feedback may be published after review and approval.
+                      </Label>
+                    </div>
                   </div>
-                  {errors.consent && (
-                    <p className="mt-1 text-sm text-destructive">{errors.consent}</p>
-                  )}
+                  <div className="rounded-xl border p-4">
+                    <div className="flex items-start gap-3">
+                      <Checkbox
+                        id="contact-consent"
+                        checked={contactConsent}
+                        onCheckedChange={(v) => setContactConsent(v === true)}
+                        className="mt-0.5"
+                      />
+                      <Label
+                        htmlFor="contact-consent"
+                        className="text-sm font-normal leading-relaxed text-muted-foreground"
+                      >
+                        I agree that Intelitor may contact me using the phone number or email
+                        provided regarding my feedback.
+                      </Label>
+                    </div>
+                  </div>
+                  <p className="px-1 text-sm leading-relaxed text-muted-foreground">
+                    You can withdraw your consent at any time by contacting Intelitor at [email].
+                  </p>
                 </div>
-                <Button type="submit" size="lg" className="h-12 w-full font-semibold shadow-glow">
-                  Submit Feedback
-                </Button>
+
+                <div className="space-y-3 pt-1">
+                  <p className="text-center text-sm text-muted-foreground">
+                    All feedback is reviewed by the Intelitor team before it is published.
+                  </p>
+                  <Button type="submit" size="lg" className="h-12 w-full font-semibold shadow-glow">
+                    Submit Feedback
+                  </Button>
+                </div>
               </form>
             )}
           </div>

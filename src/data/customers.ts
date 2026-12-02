@@ -6,8 +6,9 @@ import business from "@/assets/story-business.jpg";
 import retail from "@/assets/story-retail.jpg";
 
 export const googleSummary = {
-  rating: "4.X", // [Editable rating]
-  totalReviews: "[XXX]", // [Editable count]
+  rating: null as number | null,
+  totalReviews: null as number | null,
+  ratingDistribution: null as Record<1 | 2 | 3 | 4 | 5, number> | null,
   reviewsUrl: "https://www.google.com/maps/search/Intelitor",
 };
 
@@ -74,40 +75,16 @@ export const reviews: Review[] = [
   },
 ];
 
-// Sample cards styled like Google reviews. Replace each entry with a real,
-// verified review copied from Intelitor's Google Business Profile before launch.
-export const googleReviews: Review[] = [
-  {
-    name: "[Google Reviewer 1]",
-    rating: 5,
-    date: "[2 weeks ago]",
-    text: "Sample Google review text. Replace with a real review copied from Intelitor's Google Business Profile.",
-  },
-  {
-    name: "[Google Reviewer 2]",
-    rating: 5,
-    date: "[1 month ago]",
-    text: "Sample Google review text. A short quote about installation, response time or peace of mind goes here.",
-  },
-  {
-    name: "[Google Reviewer 3]",
-    rating: 4,
-    date: "[2 months ago]",
-    text: "Sample Google review text. Feedback about the app, monitoring or customer support goes here.",
-  },
-  {
-    name: "[Google Reviewer 4]",
-    rating: 5,
-    date: "[3 months ago]",
-    text: "Sample Google review text. A review about 24/7 monitoring and verified alerts goes here.",
-  },
-  {
-    name: "[Google Reviewer 5]",
-    rating: 5,
-    date: "[4 months ago]",
-    text: "Sample Google review text. A review about professionalism and proactive care goes here.",
-  },
-];
+export type GoogleReview = {
+  name: string;
+  rating: number;
+  date?: string;
+  text: string;
+  url?: string;
+};
+
+// Populate these values from a Google Places API response or approved review widget.
+export const googleReviews: GoogleReview[] = [];
 
 export type StoryCategory = "Villas" | "Apartments" | "Businesses";
 export type Story = {
@@ -118,6 +95,8 @@ export type Story = {
   image: string;
   excerpt: string;
   body: string[];
+  serviceTag?: string;
+  measurableResult?: string;
 };
 export const stories: Story[] = [
   {
@@ -454,7 +433,18 @@ export const stories: Story[] = [
   },
 ];
 
-export const featuredStory = {
+export type FeaturedStory = {
+  customer: string;
+  propertyType: string;
+  location: string;
+  image: string;
+  before: string[];
+  after: string[];
+  serviceTag?: string;
+  measurableResult?: string;
+};
+
+export const featuredStory: FeaturedStory = {
   customer: "[Customer Name]",
   propertyType: "[Property Type]",
   location: "[Location]",

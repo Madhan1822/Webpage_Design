@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { googleReviews, googleSummary } from "@/data/customers";
 import { Stars } from "./Stars";
-import { cn } from "@/lib/utils";
-import { initials } from "@/lib/reviews";
+
+const ratingLevels = [5, 4, 3, 2, 1] as const;
 
 function GoogleLogo({ className }: { className?: string }) {
   return (
@@ -30,146 +29,122 @@ function GoogleLogo({ className }: { className?: string }) {
 }
 
 export function RatingSummary() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const review = googleReviews[index] ?? googleReviews[0]!;
-
-  useEffect(() => {
-    if (paused || googleReviews.length < 2) return;
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % googleReviews.length);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [paused]);
-
-  const go = (dir: number) =>
-    setIndex((current) => (current + dir + googleReviews.length) % googleReviews.length);
+  const { totalReviews, ratingDistribution, reviewsUrl } = googleSummary;
+  const distributionAvailable =
+    ratingDistribution !== null && totalReviews !== null && totalReviews > 0;
+  const reviewRows = Array.from({ length: 4 }, (_, index) => googleReviews[index] ?? null);
 
   return (
     <section id="reviews" className="bg-background py-12 md:py-16">
       <div className="intelitor-container">
-        <div className="mb-6 text-center md:mb-8">
-          <p className="intelitor-eyebrow mb-3">Verified on Google</p>
-          <h2 className="font-display text-3xl font-semibold leading-tight md:text-[2.5rem]">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <h2 className="font-display text-3xl font-semibold leading-tight text-foreground md:text-[2.5rem]">
             Google Reviews
           </h2>
-          <p className="mx-auto mt-3 text-base leading-relaxed text-muted-foreground lg:whitespace-nowrap">
+          <p className="mx-auto mt-3 max-w-none text-base leading-relaxed text-muted-foreground lg:whitespace-nowrap">
             Real experiences. Genuine feedback. Lasting trust from the families and businesses we
             protect.
           </p>
         </div>
 
-        <div className="grid items-stretch gap-6 lg:grid-cols-[40%_60%]">
-          <div className="overflow-hidden rounded-3xl border bg-card shadow-card">
-            <img
-              src="/google-review.webp"
-              alt="Sample Google review from a customer"
-              width={424}
-              height={283}
-              className="h-[260px] w-full object-cover lg:h-full"
-            />
-          </div>
-
-          <div className="flex flex-col rounded-3xl border bg-card p-6 shadow-card md:p-8">
-            <div className="flex flex-wrap items-center gap-4 border-b pb-6">
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl border bg-background">
+        <div className="grid items-stretch gap-6 lg:grid-cols-2">
+          <div className="flex h-full flex-col rounded-3xl border bg-card p-6 shadow-card md:p-8 lg:p-10">
+            <div className="flex items-center gap-5 border-b pb-8">
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border bg-background">
                 <GoogleLogo className="size-8" />
               </span>
-              <div className="flex-1">
-                <p className="text-sm font-medium text-muted-foreground">Google Rating</p>
-                <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-                  <span className="font-display text-4xl font-bold leading-none text-foreground">
-                    {googleSummary.rating}
-                  </span>
-                  <div>
-                    <Stars value={5} className="[&_svg]:size-4" />
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {googleSummary.totalReviews} reviews on Google
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <span className="font-display text-3xl font-semibold leading-tight text-foreground">
+                Overall rating
+              </span>
             </div>
 
-            <div
-              className="mt-6 flex-1"
-              aria-live="polite"
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
-            >
-              <article
-                key={index}
-                className="intelitor-review-in flex h-full min-h-[236px] flex-col rounded-2xl border bg-background p-6"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 font-display text-sm font-bold text-primary">
-                      {initials(review.name)}
-                    </span>
-                    <div>
-                      <p className="font-semibold text-foreground">{review.name}</p>
-                      <p className="text-xs text-muted-foreground">{review.date}</p>
+            <div className="flex-1 pt-8">
+              <h3 className="font-display text-lg font-semibold">Rating distribution</h3>
+              <div className="mt-6 space-y-5">
+                {ratingLevels.map((stars) => {
+                  const count = ratingDistribution?.[stars] ?? null;
+                  const percentage =
+                    distributionAvailable && count !== null && totalReviews
+                      ? Math.min((count / totalReviews) * 100, 100)
+                      : 0;
+
+                  return (
+                    <div
+                      key={stars}
+                      className="grid grid-cols-[4rem_minmax(0,1fr)_5.5rem] items-center gap-4"
+                    >
+                      <span className="text-base text-foreground">{stars} stars</span>
+                      <div
+                        className="h-3 overflow-hidden rounded-full bg-muted"
+                        aria-hidden="true"
+                      >
+                        <div
+                          className="h-full rounded-full bg-star transition-none"
+                          style={{ width: `${percentage}%` }}
+                        />
+                      </div>
+                      <span className="text-right text-base text-muted-foreground">
+                        {count === null ? "—" : `${count}`}
+                      </span>
                     </div>
+                  );
+                })}
+              </div>
+              {distributionAvailable && (
+                <p className="mt-2 text-right text-xs text-muted-foreground">Review count</p>
+              )}
+            </div>
+
+            <Button asChild className="mt-8 h-12 w-full font-semibold">
+              <a href={reviewsUrl} target="_blank" rel="noopener noreferrer">
+                See more reviews on Google
+                <ExternalLink aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
+
+          <div className="flex h-full flex-col rounded-3xl border bg-card p-6 shadow-card md:p-8 lg:p-10">
+            <h3 className="mb-5 font-display text-xl font-semibold">Customer reviews</h3>
+            <div className="grid flex-1 gap-4 sm:grid-cols-2">
+              {reviewRows.map((review, index) => (
+                <article
+                  key={review ? `${review.name}-${index}` : `review-placeholder-${index}`}
+                  className="flex min-h-48 flex-col rounded-2xl border bg-background p-4 md:p-5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h4 className="break-words font-semibold text-foreground">
+                        {review?.name ?? "Customer name unavailable"}
+                      </h4>
+                      {review?.date ? (
+                        <p className="mt-1 text-xs text-muted-foreground">{review.date}</p>
+                      ) : (
+                        <p className="mt-1 text-xs text-muted-foreground">Review date unavailable</p>
+                      )}
+                    </div>
+                    <GoogleLogo className="size-6 shrink-0" />
                   </div>
-                  <GoogleLogo className="size-7 shrink-0" />
-                </div>
-                <Stars value={review.rating} className="mt-4" />
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {review.text}
-                </p>
-                <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-warning">
-                  Sample Google review
-                </p>
-              </article>
-            </div>
-
-            <div className="mt-6 flex items-center justify-between gap-4">
-              <div className="flex gap-1.5" role="tablist" aria-label="Customer reviews">
-                {googleReviews.map((item, i) => (
-                  <button
-                    key={item.name}
-                    type="button"
-                    role="tab"
-                    aria-selected={i === index}
-                    aria-label={`Show review ${i + 1}`}
-                    onClick={() => setIndex(i)}
-                    className={cn(
-                      "h-2 rounded-full transition-all",
-                      i === index ? "w-7 bg-primary" : "w-2 bg-border hover:bg-primary/50",
-                    )}
-                  />
-                ))}
-              </div>
-              <div className="flex gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  aria-label="Previous review"
-                  className="rounded-full"
-                  onClick={() => go(-1)}
-                >
-                  <ChevronLeft />
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  aria-label="Next review"
-                  className="rounded-full"
-                  onClick={() => go(1)}
-                >
-                  <ChevronRight />
-                </Button>
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">
-              <Button asChild className="h-11 px-5 font-semibold">
-                <a href={googleSummary.reviewsUrl} target="_blank" rel="noreferrer">
-                  See All Reviews on Google <ExternalLink />
-                </a>
-              </Button>
+                  {review ? (
+                    <Stars value={review.rating} className="mt-3" />
+                  ) : (
+                    <p className="mt-3 text-xs text-muted-foreground">Star rating unavailable</p>
+                  )}
+                  <p className="mt-3 flex-1 break-words text-sm leading-relaxed text-muted-foreground">
+                    {review?.text ?? "Genuine Google review text will appear here when available."}
+                  </p>
+                  {review?.url && (
+                    <a
+                      href={review.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      View on Google
+                      <ExternalLink aria-hidden="true" className="size-4" />
+                    </a>
+                  )}
+                </article>
+              ))}
             </div>
           </div>
         </div>

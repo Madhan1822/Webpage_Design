@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/customers/Hero";
 import { RatingSummary } from "@/components/customers/RatingSummary";
-import { TrustStats } from "@/components/customers/TrustStats";
-import { CustomerReviews } from "@/components/customers/CustomerReviews";
 import { CustomerStories } from "@/components/customers/CustomerStories";
+import { CustomerReviews } from "@/components/customers/CustomerReviews";
 import { FeedbackForm } from "@/components/customers/FeedbackForm";
 import { SiteHeader } from "@/components/customers/SiteHeader";
 import { SiteFooter } from "@/components/customers/SiteFooter";
@@ -35,9 +34,8 @@ function CustomersPage() {
       <SiteHeader />
       <main className="font-sans">
         <Hero />
-        <RatingSummary />
-        <TrustStats />
         <CustomerStories />
+        <RatingSummary />
         <CustomerReviews />
         <FeedbackForm />
       </main>

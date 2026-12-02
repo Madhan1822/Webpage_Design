@@ -20,6 +20,7 @@ const filters: ("All Stories" | StoryCategory)[] = [
 ];
 
 const PAGE_SIZE = 6;
+const FEATURED_STORY_TITLE = "A Safer, Smarter Security Experience";
 
 type PageItem = number | "dots";
 
@@ -62,9 +63,10 @@ export function CustomerStories() {
   };
 
   return (
-    <section id="stories" className="bg-gray-100 py-12 md:py-16">
+    <section id="stories" className="bg-primary/10 py-12 md:py-16">
       <div className="intelitor-container">
         <SectionHeading
+          eyebrow="Customer Stories"
           title="Real Customers. Real Security Experiences."
           text="Explore how Intelitor supports different properties and security requirements."
         />
@@ -78,15 +80,24 @@ export function CustomerStories() {
             className="h-full min-h-72 w-full object-cover lg:min-h-[460px]"
           />
           <div className="p-8 md:p-10">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-success px-3 py-1 text-xs font-semibold text-primary-foreground">
-              <Star className="size-3.5 fill-star text-star" aria-hidden="true" /> Featured
-            </span>
+            <div className="flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-success px-3 py-1 text-xs font-semibold text-primary-foreground">
+                <Star className="size-3.5 fill-star text-star" aria-hidden="true" /> Featured
+              </span>
+              <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                {f.serviceTag ?? "Service tag pending"}
+              </span>
+            </div>
             <h3 className="mt-4 font-display text-2xl font-semibold leading-tight md:text-3xl">
-              A Safer, Smarter Security Experience
+              {FEATURED_STORY_TITLE}
             </h3>
             <p className="mt-3 text-muted-foreground">
               Discover how Intelitor helped {f.customer} strengthen security at their{" "}
               {f.propertyType} in {f.location}.
+            </p>
+            <p className="mt-4 rounded-xl bg-primary/5 p-4 text-sm leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Measurable result: </span>
+              {f.measurableResult ?? "Awaiting verified customer data."}
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl bg-destructive/5 p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-destructive/10 hover:shadow-lg hover:ring-1 hover:ring-destructive/20 active:-translate-y-0.5 active:bg-destructive/10 active:shadow-md">
@@ -117,10 +128,11 @@ export function CustomerStories() {
               </div>
             </div>
             <Button
-              className="mt-7 h-11 px-6 font-semibold"
+              className="mt-7 h-auto min-h-11 max-w-full whitespace-normal px-6 text-left font-semibold"
+              aria-label={`Read story: ${FEATURED_STORY_TITLE}`}
               onClick={() => setOpen(stories[0] ?? null)}
             >
-              Read Customer Story <ArrowRight />
+              {FEATURED_STORY_TITLE} <ArrowRight aria-hidden="true" />
             </Button>
           </div>
         </article>
@@ -158,9 +170,14 @@ export function CustomerStories() {
                   height={800}
                   className="aspect-[2/1] w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-navy/85 px-3 py-1 text-xs font-semibold text-navy-foreground backdrop-blur-sm">
-                  {s.category}
-                </span>
+                <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+                  <span className="rounded-full bg-navy/85 px-3 py-1 text-xs font-semibold text-navy-foreground backdrop-blur-sm">
+                    {s.category}
+                  </span>
+                  <span className="rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur-sm">
+                    {s.serviceTag ?? "Service tag pending"}
+                  </span>
+                </div>
               </div>
               <div className="flex flex-1 flex-col p-4">
                 <h3 className="font-display text-lg font-bold">{s.name}</h3>
@@ -171,12 +188,17 @@ export function CustomerStories() {
                 <p className="mt-2 line-clamp-2 flex-1 text-sm text-muted-foreground">
                   {s.excerpt}
                 </p>
+                <p className="mt-3 rounded-lg bg-primary/5 p-3 text-sm leading-relaxed text-muted-foreground">
+                  <span className="font-semibold text-foreground">Measurable result: </span>
+                  {s.measurableResult ?? "Awaiting verified customer data."}
+                </p>
                 <Button
                   variant="link"
-                  className="mt-3 h-auto self-start p-0 font-semibold"
+                  className="mt-3 h-auto max-w-full self-start whitespace-normal p-0 text-left font-semibold"
+                  aria-label={`Read story: ${s.name}`}
                   onClick={() => setOpen(s)}
                 >
-                  Read More <ArrowRight />
+                  {s.name} <ArrowRight aria-hidden="true" />
                 </Button>
               </div>
             </article>
@@ -257,7 +279,14 @@ export function CustomerStories() {
                     <MapPin className="size-3.5" />
                     {open.location}
                   </DialogDescription>
+                  <p className="text-xs font-semibold text-primary">
+                    Service tag: {open.serviceTag ?? "Pending"}
+                  </p>
                 </DialogHeader>
+                <p className="mt-4 rounded-lg bg-primary/5 p-3 text-sm leading-relaxed text-muted-foreground">
+                  <span className="font-semibold text-foreground">Measurable result: </span>
+                  {open.measurableResult ?? "Awaiting verified customer data."}
+                </p>
                 <div className="mt-4 space-y-3 text-sm text-muted-foreground">
                   {open.body.map((p) => (
                     <p key={p}>{p}</p>
