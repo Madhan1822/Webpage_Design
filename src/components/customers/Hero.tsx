@@ -1,7 +1,6 @@
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero-villa-security-clean.jpg";
-import { scrollTo } from "./Stars";
 
 function GoogleLogo() {
   return (
@@ -47,16 +46,16 @@ export function Hero() {
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Button
             size="lg"
-            className="h-12 rounded-md px-6 text-base font-semibold shadow-glow"
-            onClick={() => scrollTo("feedback")}
+            className="h-12 rounded-md px-6 text-base font-semibold shadow-glow disabled:opacity-100"
+            disabled
           >
             Request a site audit <ArrowRight />
           </Button>
           <Button
             size="lg"
             variant="outline"
-            className="h-12 rounded-md border-white/40 bg-white/5 px-6 text-base font-semibold text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
-            onClick={() => scrollTo("stories")}
+            className="h-12 rounded-md border-white/40 bg-white/5 px-6 text-base font-semibold text-white backdrop-blur-sm hover:bg-white/15 hover:text-white disabled:opacity-100"
+            disabled
           >
             <BookOpen /> Read case studies
           </Button>

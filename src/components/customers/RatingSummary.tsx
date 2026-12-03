@@ -35,7 +35,7 @@ export function RatingSummary() {
   const reviewRows = Array.from({ length: 4 }, (_, index) => googleReviews[index] ?? null);
 
   return (
-    <section id="reviews" className="bg-primary/10 py-12 md:py-16">
+    <section id="reviews" className="bg-primary/10 pb-12 pt-6 md:pb-16 md:pt-8">
       <div className="intelitor-container">
         <div className="mx-auto mb-6 max-w-3xl text-center">
           <h2 className="font-display text-3xl font-semibold leading-tight text-foreground md:text-[2.5rem]">
