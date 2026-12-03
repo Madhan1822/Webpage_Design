@@ -310,15 +310,14 @@ export function FeedbackForm() {
                       </Label>
                     </div>
                   </div>
-                  <p className="px-1 text-sm leading-relaxed text-muted-foreground">
-                    You can withdraw your consent at any time by contacting Intelitor at [email].
+                  <p className="px-1 text-sm leading-relaxed text-foreground/80">
+                    *You can withdraw your consent at any time by contacting Intelitor at [email].
+                    <br />
+                    *All feedback is reviewed by the Intelitor team before it is published.
                   </p>
                 </div>
 
-                <div className="space-y-3 pt-1">
-                  <p className="text-center text-sm text-muted-foreground">
-                    All feedback is reviewed by the Intelitor team before it is published.
-                  </p>
+                <div className="pt-1">
                   <Button type="submit" size="lg" className="h-12 w-full font-semibold shadow-glow">
                     Submit Feedback
                   </Button>

@@ -1,4 +1,4 @@
-import { ShieldCheck, ArrowRight, BookOpen, Star } from "lucide-react";
+import { ShieldCheck, ArrowRight, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero-villa-security-clean.jpg";
 import { scrollTo } from "./Stars";
@@ -46,6 +46,10 @@ export function Hero() {
           Trusted by homes, businesses and communities across{" "}
           <span className="text-primary-light">South India.</span>
         </h1>
+        <p className="mt-4 max-w-4xl text-base leading-relaxed text-white/90 sm:text-lg md:text-xl">
+          From private villas and residential communities to businesses, discover how Intelitor
+          helps protect people, properties and the things that matter most.
+        </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Button
             size="lg"
@@ -64,19 +68,17 @@ export function Hero() {
           </Button>
         </div>
         <div
-          className="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 backdrop-blur-sm"
+          className="mt-5 inline-flex items-center rounded-xl border border-white/20 bg-white/10 px-4 py-3 backdrop-blur-sm"
           role="group"
-          aria-label="Google reviews"
+          aria-label="Google rating: x out of 5"
         >
-          <GoogleLogo />
-          <span className="flex items-center gap-0.5" aria-hidden="true">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Star
-                key={star}
-                className="size-4 fill-star text-star"
-              />
-            ))}
-          </span>
+          <div className="leading-tight" aria-hidden="true">
+            <p className="flex items-center gap-2 text-base font-bold text-star">
+              ★ x/5
+              <GoogleLogo />
+            </p>
+            <p className="mt-0.5 text-xs font-semibold text-white/80">Google Rating</p>
+          </div>
         </div>
       </div>
     </section>

@@ -104,7 +104,6 @@ export function RatingSummary() {
           </div>
 
           <div className="flex h-full flex-col rounded-3xl border bg-card p-6 shadow-card md:p-8 lg:p-10">
-            <h3 className="mb-5 font-display text-xl font-semibold">Customer reviews</h3>
             <div className="grid flex-1 gap-4 sm:grid-cols-2">
               {reviewRows.map((review, index) => (
                 <article

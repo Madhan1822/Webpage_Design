@@ -101,8 +101,8 @@ export type Story = {
 export const stories: Story[] = [
   {
     id: "villa",
-    name: "[Villa Owner Name]",
-    location: "[Area], Coimbatore",
+    name: "[First Name] [Initial].",
+    location: "City",
     category: "Villas",
     image: villa,
     excerpt:
@@ -116,7 +116,7 @@ export const stories: Story[] = [
   {
     id: "apartment",
     name: "[Apartment Community Name]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Apartments",
     image: apartment,
     excerpt:
@@ -130,7 +130,7 @@ export const stories: Story[] = [
   {
     id: "office",
     name: "[Business Name]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Businesses",
     image: business,
     excerpt:
@@ -144,7 +144,7 @@ export const stories: Story[] = [
   {
     id: "retail",
     name: "[Store Name]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Businesses",
     image: retail,
     excerpt:
@@ -157,12 +157,12 @@ export const stories: Story[] = [
   },
   {
     id: "villa-garden",
-    name: "[Villa Owner Name 2]",
-    location: "[Area], Coimbatore",
+    name: "[First Name] [Initial].",
+    location: "City",
     category: "Villas",
     image: villa,
     excerpt:
-      "Sample story: a garden villa using perimeter sensors and camera verification to protect a young family.",
+      "Sample story: a garden villa using perimeter sensors and camera verification to protect its household.",
     body: [
       "Placeholder: describe the property layout and the family's security priorities.",
       "Placeholder: explain the perimeter sensors, cameras and monitoring setup.",
@@ -171,12 +171,12 @@ export const stories: Story[] = [
   },
   {
     id: "villa-lake",
-    name: "[Villa Owner Name 3]",
-    location: "[Area], Coimbatore",
+    name: "[First Name] [Initial].",
+    location: "City",
     category: "Villas",
     image: villa,
     excerpt:
-      "Sample story: a lakefront home monitored while the owners travel, with verified alerts and remote viewing.",
+      "Sample story: a lakefront home monitored when unoccupied, with verified alerts and remote viewing.",
     body: [
       "Placeholder: describe the property and the risks of an often-unoccupied home.",
       "Placeholder: detail the alarm, camera and notification plan.",
@@ -185,8 +185,8 @@ export const stories: Story[] = [
   },
   {
     id: "villa-estate",
-    name: "[Villa Owner Name 4]",
-    location: "[Area], [City]",
+    name: "[First Name] [Initial].",
+    location: "City",
     category: "Villas",
     image: villa,
     excerpt:
@@ -200,7 +200,7 @@ export const stories: Story[] = [
   {
     id: "apartment-heights",
     name: "[Apartment Community Name 2]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Apartments",
     image: apartment,
     excerpt:
@@ -214,7 +214,7 @@ export const stories: Story[] = [
   {
     id: "apartment-park",
     name: "[Apartment Community Name 3]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Apartments",
     image: apartment,
     excerpt:
@@ -228,7 +228,7 @@ export const stories: Story[] = [
   {
     id: "apartment-green",
     name: "[Apartment Community Name 4]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Apartments",
     image: apartment,
     excerpt:
@@ -242,7 +242,7 @@ export const stories: Story[] = [
   {
     id: "office-tech",
     name: "[Business Name 2]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Businesses",
     image: business,
     excerpt:
@@ -256,7 +256,7 @@ export const stories: Story[] = [
   {
     id: "retail-boutique",
     name: "[Store Name 2]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Businesses",
     image: retail,
     excerpt:
@@ -269,8 +269,8 @@ export const stories: Story[] = [
   },
   {
     id: "villa-ridge",
-    name: "[Villa Owner Name 5]",
-    location: "[Area], Coimbatore",
+    name: "[First Name] [Initial].",
+    location: "City",
     category: "Villas",
     image: villa,
     excerpt:
@@ -283,12 +283,12 @@ export const stories: Story[] = [
   },
   {
     id: "villa-meadow",
-    name: "[Villa Owner Name 6]",
-    location: "[Area], Coimbatore",
+    name: "[First Name] [Initial].",
+    location: "City",
     category: "Villas",
     image: villa,
     excerpt:
-      "Sample story: a family home monitored while the owners travel, with live app updates.",
+      "Sample story: a family home monitored when unoccupied, with live app updates.",
     body: [
       "Placeholder: describe the family and how often the home is unoccupied.",
       "Placeholder: explain the alerts, cameras and remote viewing setup.",
@@ -297,8 +297,8 @@ export const stories: Story[] = [
   },
   {
     id: "villa-palm",
-    name: "[Villa Owner Name 7]",
-    location: "[Area], [City]",
+    name: "[First Name] [Initial].",
+    location: "City",
     category: "Villas",
     image: villa,
     excerpt:
@@ -311,8 +311,8 @@ export const stories: Story[] = [
   },
   {
     id: "villa-orchid",
-    name: "[Villa Owner Name 8]",
-    location: "[Area], [City]",
+    name: "[First Name] [Initial].",
+    location: "City",
     category: "Villas",
     image: villa,
     excerpt:
@@ -326,7 +326,7 @@ export const stories: Story[] = [
   {
     id: "apartment-skyline",
     name: "[Apartment Community Name 5]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Apartments",
     image: apartment,
     excerpt:
@@ -340,7 +340,7 @@ export const stories: Story[] = [
   {
     id: "apartment-riverside",
     name: "[Apartment Community Name 6]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Apartments",
     image: apartment,
     excerpt:
@@ -354,7 +354,7 @@ export const stories: Story[] = [
   {
     id: "apartment-central",
     name: "[Apartment Community Name 7]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Apartments",
     image: apartment,
     excerpt:
@@ -368,7 +368,7 @@ export const stories: Story[] = [
   {
     id: "apartment-lotus",
     name: "[Apartment Community Name 8]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Apartments",
     image: apartment,
     excerpt:
@@ -382,7 +382,7 @@ export const stories: Story[] = [
   {
     id: "office-hub",
     name: "[Business Name 4]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Businesses",
     image: business,
     excerpt: "Sample story: a coworking hub monitoring reception and after-hours access.",
@@ -395,7 +395,7 @@ export const stories: Story[] = [
   {
     id: "retail-mall",
     name: "[Store Name 3]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Businesses",
     image: retail,
     excerpt: "Sample story: a retail outlet protecting stock and entrances overnight.",
@@ -408,7 +408,7 @@ export const stories: Story[] = [
   {
     id: "office-campus",
     name: "[Business Name 5]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Businesses",
     image: business,
     excerpt: "Sample story: a campus office with layered access control and verified alerts.",
@@ -421,7 +421,7 @@ export const stories: Story[] = [
   {
     id: "retail-market",
     name: "[Store Name 4]",
-    location: "[Area], [City]",
+    location: "City",
     category: "Businesses",
     image: retail,
     excerpt: "Sample story: a market store using remote viewing and rapid operator response.",
@@ -445,14 +445,14 @@ export type FeaturedStory = {
 };
 
 export const featuredStory: FeaturedStory = {
-  customer: "[Customer Name]",
+  customer: "[First Name] [Initial].",
   propertyType: "[Property Type]",
-  location: "[Location]",
+  location: "City",
   image: villa,
   before: [
     "[Unmonitored cameras recorded but nobody watched]",
     "[False alarms with no verification]",
-    "[No visibility while travelling]",
+    "[No visibility when the property is unoccupied]",
   ],
   after: [
     "[24/7 professional monitoring of every alert]",
