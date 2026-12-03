@@ -63,7 +63,7 @@ export function CustomerStories() {
   };
 
   return (
-    <section id="stories" className="bg-primary/10 py-12 md:py-16">
+    <section id="stories" className="bg-primary/15 py-12 md:py-16">
       <div className="intelitor-container">
         <SectionHeading
           eyebrow="Customer Stories"

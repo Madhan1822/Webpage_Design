@@ -54,11 +54,10 @@ function CustomersPage() {
           </div>
         </nav>
         <CustomerStories />
-        <AuditBanner className="pb-2 md:pb-3" />
         <RatingSummary />
         <CustomerReviews />
-        <FeedbackForm />
         <AuditBanner />
+        <FeedbackForm />
       </main>
       <SiteFooter />
       <CustomerFloatingActions />
