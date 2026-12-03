@@ -69,9 +69,10 @@ export function CustomerStories() {
           eyebrow="Customer Stories"
           title="Real Customers. Real Security Experiences."
           text="Explore how Intelitor supports different properties and security requirements."
+          className="mb-6"
         />
 
-        <article className="mb-12 grid overflow-hidden rounded-3xl border bg-card shadow-card lg:min-h-[460px] lg:grid-cols-2">
+        <article className="mb-12 grid overflow-hidden rounded-3xl border bg-card shadow-xl lg:min-h-[460px] lg:grid-cols-2">
           <img
             src={f.image}
             alt="Featured customer villa"
@@ -85,7 +86,7 @@ export function CustomerStories() {
                 <Star className="size-3.5 fill-star text-star" aria-hidden="true" /> Featured
               </span>
               <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                {f.serviceTag ?? "Service tag pending"}
+                {f.serviceTag ?? "#service tag"}
               </span>
             </div>
             <h3 className="mt-4 font-display text-2xl font-semibold leading-tight md:text-3xl">
@@ -175,7 +176,7 @@ export function CustomerStories() {
                     {s.category}
                   </span>
                   <span className="rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur-sm">
-                    {s.serviceTag ?? "Service tag pending"}
+                    {s.serviceTag ?? "#service tag"}
                   </span>
                 </div>
               </div>
@@ -265,10 +266,16 @@ export function CustomerStories() {
       </div>
 
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="max-w-2xl overflow-hidden p-0">
+        <DialogContent className="h-[80vh] max-h-[90vh] w-[90vw] max-w-none overflow-y-auto p-0 sm:h-[70vh] sm:w-[80vw] lg:h-[70vh] lg:w-[60vw]">
           {open && (
             <>
-              <img src={open.image} alt={open.name} className="aspect-[2/1] w-full object-cover" />
+              <div className="flex h-[32vh] min-h-40 items-center justify-center bg-primary/10">
+                <img
+                  src={open.image}
+                  alt={open.name}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
               <div className="p-6 pt-2">
                 <DialogHeader>
                   <p className="text-xs font-semibold uppercase tracking-widest text-primary">
@@ -280,7 +287,7 @@ export function CustomerStories() {
                     {open.location}
                   </DialogDescription>
                   <p className="text-xs font-semibold text-primary">
-                    Service tag: {open.serviceTag ?? "Pending"}
+                    {open.serviceTag ?? "#service tag"}
                   </p>
                 </DialogHeader>
                 <p className="mt-4 rounded-lg bg-primary/5 p-3 text-sm leading-relaxed text-muted-foreground">

@@ -52,7 +52,7 @@ export function FeedbackForm() {
   };
 
   return (
-    <section id="feedback" className="bg-gray-100 py-12 md:py-16">
+    <section id="feedback" className="bg-primary/10 py-12 md:py-16">
       <div className="intelitor-container">
         <div className="mb-8 text-center md:mb-10">
           <p className="intelitor-eyebrow mb-3">Customer Feedback</p>
@@ -65,7 +65,7 @@ export function FeedbackForm() {
         </div>
 
         <div className="mx-auto max-w-3xl">
-          <div className="rounded-3xl border bg-card p-6 shadow-card md:p-10">
+          <div className="rounded-3xl border bg-card p-6 shadow-glow md:p-10">
             {done ? (
               <div className="py-10 text-center" role="status" aria-live="polite">
                 <CheckCircle2 className="mx-auto size-16 text-success" aria-hidden="true" />

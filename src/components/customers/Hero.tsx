@@ -1,11 +1,11 @@
-import { ShieldCheck, ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero-villa-security-clean.jpg";
 import { scrollTo } from "./Stars";
 
 function GoogleLogo() {
   return (
-    <svg viewBox="0 0 48 48" className="size-6" role="img" aria-label="Google">
+    <svg viewBox="0 0 48 48" className="size-10" role="img" aria-label="Google">
       <path
         fill="#FFC107"
         d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"
@@ -39,18 +39,12 @@ export function Hero() {
         aria-hidden="true"
       />
       <div className="intelitor-container relative flex min-h-[58vh] flex-col items-start justify-center pb-12 pt-32 text-left md:pb-14 md:pt-32">
-        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-sm">
-          <ShieldCheck className="size-4" aria-hidden="true" /> Our Customers
-        </p>
-        <h1 className="max-w-5xl font-display text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.4rem] xl:text-[2.75rem]">
-          Trusted by homes, businesses and communities across{" "}
-          <span className="text-primary-light">South India.</span>
+        <h1 className="max-w-none font-display text-[1.9rem] font-bold leading-[1.1] tracking-tight sm:text-[2.2rem] md:text-[2.4rem] xl:text-[2.75rem]">
+          Trusted by homes, businesses and
+          <br />
+          communities across <span className="text-primary-light">South India</span>
         </h1>
-        <p className="mt-4 max-w-4xl text-base leading-relaxed text-white/90 sm:text-lg md:text-xl">
-          From private villas and residential communities to businesses, discover how Intelitor
-          helps protect people, properties and the things that matter most.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <Button
             size="lg"
             className="h-12 rounded-md px-6 text-base font-semibold shadow-glow"
@@ -68,16 +62,14 @@ export function Hero() {
           </Button>
         </div>
         <div
-          className="mt-5 inline-flex items-center rounded-xl border border-white/20 bg-white/10 px-4 py-3 backdrop-blur-sm"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 py-2 pl-2 pr-3 backdrop-blur-sm"
           role="group"
-          aria-label="Google rating: x out of 5"
+          aria-label="Google rating: 4.7 out of 5"
         >
+          <GoogleLogo />
           <div className="leading-tight" aria-hidden="true">
-            <p className="flex items-center gap-2 text-base font-bold text-star">
-              ★ x/5
-              <GoogleLogo />
-            </p>
-            <p className="mt-0.5 text-xs font-semibold text-white/80">Google Rating</p>
+            <p className="text-base font-bold text-star">4.7/5</p>
+            <p className="text-xs font-semibold text-white/80">Google Rating</p>
           </div>
         </div>
       </div>

@@ -20,15 +20,17 @@ export function SectionHeading({
   text,
   light,
   textClassName,
+  className,
 }: {
   eyebrow?: string;
   title: string;
   text?: string;
   light?: boolean;
   textClassName?: string;
+  className?: string;
 }) {
   return (
-    <div className="mx-auto mb-12 max-w-3xl text-center">
+    <div className={cn("mx-auto mb-12 max-w-3xl text-center", className)}>
       {eyebrow && (
         <p className={cn("intelitor-eyebrow mb-3", light && "intelitor-eyebrow-light")}>
           {eyebrow}

@@ -35,9 +35,9 @@ export function RatingSummary() {
   const reviewRows = Array.from({ length: 4 }, (_, index) => googleReviews[index] ?? null);
 
   return (
-    <section id="reviews" className="bg-background py-12 md:py-16">
+    <section id="reviews" className="bg-primary/10 py-12 md:py-16">
       <div className="intelitor-container">
-        <div className="mx-auto mb-12 max-w-3xl text-center">
+        <div className="mx-auto mb-6 max-w-3xl text-center">
           <h2 className="font-display text-3xl font-semibold leading-tight text-foreground md:text-[2.5rem]">
             Google Reviews
           </h2>
@@ -48,7 +48,7 @@ export function RatingSummary() {
         </div>
 
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <div className="flex h-full flex-col rounded-3xl border bg-card p-6 shadow-card md:p-8 lg:p-10">
+          <div className="flex h-full flex-col rounded-3xl border border-primary bg-card p-6 shadow-card md:p-8 lg:p-10">
             <div className="flex items-center gap-5 border-b pb-8">
               <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border bg-background">
                 <GoogleLogo className="size-8" />
@@ -103,12 +103,12 @@ export function RatingSummary() {
             </Button>
           </div>
 
-          <div className="flex h-full flex-col rounded-3xl border bg-card p-6 shadow-card md:p-8 lg:p-10">
+          <div className="flex h-full flex-col rounded-3xl border border-primary bg-card p-6 shadow-card md:p-8 lg:p-10">
             <div className="grid flex-1 gap-4 sm:grid-cols-2">
               {reviewRows.map((review, index) => (
                 <article
                   key={review ? `${review.name}-${index}` : `review-placeholder-${index}`}
-                  className="flex min-h-48 flex-col rounded-2xl border bg-background p-4 md:p-5"
+                  className="flex min-h-48 flex-col rounded-2xl border bg-background p-4 transition duration-300 hover:-translate-y-1 hover:border-navy hover:shadow-xl md:p-5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
